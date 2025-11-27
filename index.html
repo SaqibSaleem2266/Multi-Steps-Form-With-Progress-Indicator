@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Step Form with Progress Indicator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1 class="assignment-title">Assignment No 4</h1>
+    <div class="form-title">Multi-Step Form with Progress Indicator</div>
+
+    <div class="form-container">
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress" id="progress"></div>
+        </div>
+        <div class="step-indicators">
+          <div class="step active" data-step="1">1</div>
+          <div class="step" data-step="2">2</div>
+          <div class="step" data-step="3">3</div>
+          <div class="step" data-step="4">4</div>
+          <div class="step-label" style="left: 15px">Personal</div>
+          <div class="step-label" style="left: 25%">Contact</div>
+          <div class="step-label" style="left: 50%">Preferences</div>
+          <div class="step-label" style="left: 75%">Review</div>
+          <div class="step-label" style="left: 97%">Submit</div>
+        </div>
+      </div>
+
+      <form id="multiStepForm">
+        <!-- Step 1: Personal Information -->
+        <div class="form-step active" id="step1">
+          <h2>Personal Information</h2>
+
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required />
+            <div class="error-message" id="firstNameError">
+              Please enter your first name
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required />
+            <div class="error-message" id="lastNameError">
+              Please enter your last name
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dateOfBirth">Date of Birth *</label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" required />
+            <div class="error-message" id="dateOfBirthError">
+              Please enter your date of birth
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <div></div>
+            <button type="button" class="btn-next" id="next1">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Contact Details -->
+        <div class="form-step" id="step2">
+          <h2>Contact Details</h2>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required />
+            <div class="error-message" id="emailError">
+              Please enter a valid email address
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required />
+            <div class="error-message" id="phoneError">
+              Please enter a valid phone number
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="2"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-prev" id="prev2">Previous</button>
+            <button type="button" class="btn-next" id="next2">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Preferences -->
+        <div class="form-step" id="step3">
+          <h2>Preferences</h2>
+
+          <div class="form-group">
+            <label for="newsletter">Subscribe to Newsletter</label>
+            <select id="newsletter" name="newsletter">
+              <option value="yes">Yes, please</option>
+              <option value="no">No, thanks</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="communication">Preferred Communication Method</label>
+            <select id="communication" name="communication">
+              <option value="email">Email</option>
+              <option value="phone">Phone</option>
+              <option value="sms">SMS</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Interests (select all that apply)</label>
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="tech"
+                name="interests"
+                value="technology"
+              />
+              <label for="tech" class="checkbox-label">Technology</label>
+            </div>
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="sports"
+                name="interests"
+                value="sports"
+              />
+              <label for="sports" class="checkbox-label">Sports</label>
+            </div>
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="travel"
+                name="interests"
+                value="travel"
+              />
+              <label for="travel" class="checkbox-label">Travel</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="food" name="interests" value="food" />
+              <label for="food" class="checkbox-label">Food & Cooking</label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-prev" id="prev3">Previous</button>
+            <button type="button" class="btn-next" id="next3">Next</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Review and Submit -->
+        <div class="form-step" id="step4">
+          <h2>Review Your Information</h2>
+
+          <div class="summary-item">
+            <div class="summary-label">Personal Information</div>
+            <div class="summary-value" id="summary-personal"></div>
+          </div>
+
+          <div class="summary-item">
+            <div class="summary-label">Contact Details</div>
+            <div class="summary-value" id="summary-contact"></div>
+          </div>
+
+          <div class="summary-item">
+            <div class="summary-label">Preferences</div>
+            <div class="summary-value" id="summary-preferences"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-prev" id="prev4">Previous</button>
+            <button type="button" class="btn-submit" id="submitForm">
+              Submit
+            </button>
+          </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="form-step" id="success">
+          <div class="success-message">
+            <div class="success-icon">✓</div>
+            <h2>Form Submitted Successfully!</h2>
+            <p>Thank you for completing the form. We'll be in touch soon.</p>
+          </div>
+        </div>
+      </form>
+
+      <div class="autosave-notice" id="autosaveNotice">
+        Your progress has been automatically saved.
+      </div>
+
+      <div class="footer">Created by Saqib Saleem</div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
